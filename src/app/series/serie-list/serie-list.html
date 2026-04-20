@@ -1,0 +1,50 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+    <!-- Tabla de Series -->
+    <div class="col-md-8">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Channel</th>
+            <th scope="col">Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="isLoading">
+            <td colspan="4" class="text-center py-4">Cargando series...</td>
+          </tr>
+          <tr *ngIf="!isLoading && errorMessage">
+            <td colspan="4" class="text-center text-danger py-4">{{ errorMessage }}</td>
+          </tr>
+          <tr *ngIf="!isLoading && !errorMessage && series.length === 0">
+            <td colspan="4" class="text-center py-4">No hay series para mostrar.</td>
+          </tr>
+          <tr *ngFor="let s of series" (click)="onSelect(s)" style="cursor: pointer;">
+            <th scope="row">{{ s.id }}</th>
+            <td class="text-primary">{{ s.name }}</td>
+            <td>{{ s.channel }}</td>
+            <td [ngClass]="{'text-danger fw-bold': s.seasons > 6}">{{ s.seasons }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mt-2">
+        <p>Seasons average: <span class="fw-bold">{{ averageSeasons | number:'1.0-2' }}</span></p>
+      </div>
+    </div>
+
+    <!-- Card de Detalle de Serie -->
+    <div class="col-md-4">
+      <div class="card" *ngIf="selectedSerie" style="width: 18rem;">
+        <img [src]="selectedSerie.poster" class="card-img-top" alt="{{ selectedSerie.name }} poster">
+        <div class="card-body">
+          <h5 class="card-title">{{ selectedSerie.name }}</h5>
+          <p class="card-text">{{ selectedSerie.description }}</p>
+          <a [href]="selectedSerie.webpage" target="_blank" class="card-link">{{ selectedSerie.webpage }}</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
